@@ -4,15 +4,13 @@ plugins {
 
 android {
     namespace = "com.aantik.far"
-    compileSdk {
-        version = release(37)
-    }
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "com.aantik.far"
         minSdk = 24
-        targetSdk = 37
-        versionCode = 1
+        targetSdk = 34
+        versionCode = (1..999999).random()
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -32,6 +30,8 @@ android {
 }
 
 dependencies {
+
+    compileOnly(libs.xposed.api)
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)

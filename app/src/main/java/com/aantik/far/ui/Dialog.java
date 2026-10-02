@@ -13,6 +13,8 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 
+import com.aantik.far.ssaid.ssaid;
+
 import java.util.UUID;
 
 /*
@@ -35,6 +37,7 @@ public class Dialog {
 
         Drawable icon = app.loadIcon(pm);
         String name = app.loadLabel(pm).toString();
+        String pkg = app.packageName;
 
         LinearLayout box = new LinearLayout(activity);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -92,6 +95,9 @@ public class Dialog {
                         boolean instantApply = instant.isChecked();
 
                         boolean clear = clearData.isChecked();
+
+                        ssaid ssaid = new ssaid(androidId, pkg);
+
                     }
                 }
         );

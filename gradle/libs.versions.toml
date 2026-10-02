@@ -8,7 +8,7 @@ material = "1.12.0"
 activityKtx = "1.9.3"
 constraintlayout = "2.1.4"
 xposed = "82"
-
+reandroid-arsclib = "V1.3.8"
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -18,6 +18,7 @@ material = { group = "com.google.android.material", name = "material", version.r
 activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
 constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 xposed-api = { group = "de.robv.android.xposed", name = "api", version.ref = "xposed" }
+reandroid-arsclib = { group = "com.github.REAndroid", name = "ARSCLib", version.ref = "reandroid-arsclib" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -12,7 +12,6 @@ import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.ListView;
-
 import com.aantik.far.ui.Dialog;
 
 import java.util.List;
@@ -82,7 +81,7 @@ public class MainActivity extends Activity {
 
                             @Override
                             public void onClick(View v) {
-
+                                    /// caller
                                 Dialog.show(MainActivity.this, app);
                             }
                         }

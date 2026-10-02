@@ -32,6 +32,7 @@ android {
 dependencies {
 
     compileOnly(libs.xposed.api)
+    implementation(libs.reandroid.arsclib)
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)

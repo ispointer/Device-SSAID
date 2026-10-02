@@ -1,7 +1,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.DeviceSSAID" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <style name="Base.Theme.DeviceSSAID" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">#383838</item>
+        <item name="colorPrimaryDark">#383838</item>
+        <item name="colorAccent">#0E7BD1</item>
+        <item name="android:navigationBarColor">#383838</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 </resources>

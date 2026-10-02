@@ -1,9 +1,9 @@
 package com.aantik.far.command;
 
 import android.util.Log;
-
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+
 
 /*
  * Created by aantik
@@ -16,6 +16,7 @@ import java.io.InputStreamReader;
  *
  * Fox Mode 🍺
  */
+
 public class cmd {
     private static final String TAG = "SSAID_CMD";
 

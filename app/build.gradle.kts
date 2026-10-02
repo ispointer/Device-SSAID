@@ -33,6 +33,7 @@ dependencies {
 
     compileOnly(libs.xposed.api)
     implementation(libs.reandroid.arsclib)
+    implementation(libs.hiddenapibypass)
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)

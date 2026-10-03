@@ -3,7 +3,9 @@ package com.aantik.far.ui;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.DialogInterface;
+import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
@@ -30,7 +32,7 @@ import java.util.UUID;
  */
 public class Dialog {
 
-    @SuppressLint({"SetTextI18n", "HardwareIds"})
+    @SuppressLint({"SetTextI18n", "HardwareIds", "WorldReadableFiles"})
     public static void show(Activity activity, ApplicationInfo app) {
 
         PackageManager pm = activity.getPackageManager();
@@ -63,7 +65,6 @@ public class Dialog {
 
         box.addView(instant);
 
-
         @SuppressLint("UseSwitchCompatOrMaterialCode")
         Switch clearData = new Switch(activity);
         clearData.setText("Clear the app's data");
@@ -78,12 +79,9 @@ public class Dialog {
 
         builder.setView(box);
 
-
         builder.setNegativeButton("CANCEL", null);
 
-
         builder.setNeutralButton("RANDOM ID", null);
-
 
         builder.setPositiveButton("SAVE", new DialogInterface.OnClickListener() {
 
@@ -96,19 +94,22 @@ public class Dialog {
 
                         boolean clear = clearData.isChecked();
 
-                        ssaid ssaid = new ssaid(androidId, pkg);
+                        try {
+                            SharedPreferences prefs = activity.getSharedPreferences("ssaid_prefs", Context.MODE_PRIVATE);
+                            prefs.edit().putBoolean("instant_apply", instantApply).putBoolean("clear_data", clear).apply();
+                        } catch (Throwable ignored) {}
+
+                        new ssaid(activity, androidId, pkg, instantApply, clear);
 
                     }
                 }
         );
-
 
         final AlertDialog dialog = builder.create();
 
         dialog.setIcon(icon);
 
         dialog.show();
-
 
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(new View.OnClickListener() {
 

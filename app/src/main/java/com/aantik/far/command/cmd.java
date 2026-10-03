@@ -1,9 +1,7 @@
 package com.aantik.far.command;
 
-import android.util.Log;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-
 
 /*
  * Created by aantik
@@ -18,10 +16,8 @@ import java.io.InputStreamReader;
  */
 
 public class cmd {
-    private static final String TAG = "SSAID_CMD";
 
     public static <A> A run(String command, Class<A> type) throws Exception {
-        Log.d(TAG, "Running command: " + command);
         StringBuilder mResult = new StringBuilder();
 
         Process mProcess = Runtime.getRuntime().exec(
@@ -48,13 +44,11 @@ public class cmd {
         }
 
         mReader.close();
-        int exitCode = mProcess.waitFor();
-        Log.d(TAG, "Command exit code: " + exitCode + ", output length: " + mResult.length());
+        mProcess.waitFor();
 
         if (type == String.class) {
             return type.cast(mResult.toString());
         }
-
 
         /// throw Opps
         throw new IllegalArgumentException("Opps" + type.getName());
